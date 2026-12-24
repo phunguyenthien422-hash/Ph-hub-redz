@@ -1,4 +1,4 @@
---[[ Phú Hub - Blox Fruits | Phong cách Redz Hub | Part 1/2 ]]
+--[[ Xnhau hub - Style Redz | Part 1/4 | Logo: 103851320315196 ]]
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
 local LP = Players.LocalPlayer
+local LOGO_ID = "rbxassetid://103851320315196"
 
 local C = {
     bg=Color3.fromRGB(18,18,22), card=Color3.fromRGB(28,28,34),
@@ -26,7 +27,7 @@ local function corner(inst, r)
 end
 
 local function toast(msg, kind)
-    local sg = LP:FindFirstChild("PlayerGui"):FindFirstChild("PhuHub")
+    local sg = LP:FindFirstChild("PlayerGui"):FindFirstChild("XnhauHub")
     if not sg then return end
     local holder = sg:FindFirstChild("Toasts")
     if not holder then
@@ -57,7 +58,7 @@ end
 
 function Lib:CreateWindow(cfg)
     local sg = Instance.new("ScreenGui")
-    sg.Name = "PhuHub"; sg.ResetOnSpawn = false
+    sg.Name = "XnhauHub"; sg.ResetOnSpawn = false
     sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     sg.Parent = LP:WaitForChild("PlayerGui")
     local win = Instance.new("Frame")
@@ -67,19 +68,38 @@ function Lib:CreateWindow(cfg)
     corner(win, 12)
     local st = Instance.new("UIStroke", win)
     st.Color = C.accent; st.Thickness = 1.5; st.Transparency = 0.25
+
     local top = Instance.new("Frame")
     top.Size = UDim2.new(1,0,0,46); top.BackgroundColor3 = C.card
     top.BorderSizePixel = 0; top.Parent = win; corner(top, 12)
+    local topFix = Instance.new("Frame")
+    topFix.Size = UDim2.new(1,0,0,12); topFix.Position = UDim2.new(0,0,1,-12)
+    topFix.BackgroundColor3 = C.card; topFix.BorderSizePixel = 0
+    topFix.Parent = top
+
+    local logo = Instance.new("Frame")
+    logo.Size = UDim2.new(0,30,0,30); logo.Position = UDim2.new(0,12,0.5,-15)
+    logo.BackgroundColor3 = C.accent; logo.BorderSizePixel = 0; logo.Parent = top
+    corner(logo, 8)
+    local logoImg = Instance.new("ImageLabel")
+    logoImg.Name = "LogoImage"
+    logoImg.Size = UDim2.new(1,0,1,0); logoImg.BackgroundTransparency = 1
+    logoImg.Image = LOGO_ID
+    logoImg.ScaleType = Enum.ScaleType.Fit
+    logoImg.Parent = logo
+
     local ttl = Instance.new("TextLabel")
-    ttl.Size = UDim2.new(0,200,1,0); ttl.Position = UDim2.new(0,16,0,0)
-    ttl.BackgroundTransparency = 1; ttl.Text = "Phú Hub"
+    ttl.Size = UDim2.new(0,200,1,0); ttl.Position = UDim2.new(0,50,0,0)
+    ttl.BackgroundTransparency = 1; ttl.Text = "Xnhau hub"
     ttl.TextColor3 = C.text; ttl.Font = Enum.Font.GothamBold; ttl.TextSize = 16
     ttl.TextXAlignment = Enum.TextXAlignment.Left; ttl.Parent = top
+
     local sub = Instance.new("TextLabel")
-    sub.Size = UDim2.new(0,200,1,0); sub.Position = UDim2.new(0,100,0,0)
+    sub.Size = UDim2.new(0,200,1,0); sub.Position = UDim2.new(0,140,0,0)
     sub.BackgroundTransparency = 1; sub.Text = "• "..CurrentSea
     sub.TextColor3 = C.accent; sub.Font = Enum.Font.Gotham; sub.TextSize = 11
     sub.TextXAlignment = Enum.TextXAlignment.Left; sub.Parent = top
+
     local close = Instance.new("TextButton")
     close.Size = UDim2.new(0,30,0,30); close.Position = UDim2.new(1,-38,0,8)
     close.BackgroundColor3 = C.card2; close.BorderSizePixel = 0
@@ -87,10 +107,12 @@ function Lib:CreateWindow(cfg)
     close.Font = Enum.Font.GothamBold; close.TextSize = 16; close.Parent = top
     corner(close, 6)
     close.MouseButton1Click:Connect(function() sg:Destroy() end)
+
     local side = Instance.new("Frame")
     side.Size = UDim2.new(0,130,1,-46); side.Position = UDim2.new(0,0,0,46)
     side.BackgroundColor3 = C.card; side.BorderSizePixel = 0; side.Parent = win
     corner(side, 8)
+
     local sideScroll = Instance.new("ScrollingFrame")
     sideScroll.Size = UDim2.new(1,-8,1,-8); sideScroll.Position = UDim2.new(0,4,0,4)
     sideScroll.BackgroundTransparency = 1; sideScroll.BorderSizePixel = 0
@@ -100,6 +122,7 @@ function Lib:CreateWindow(cfg)
     sideScroll.Parent = side
     local sideLay = Instance.new("UIListLayout", sideScroll)
     sideLay.Padding = UDim.new(0,4); sideLay.SortOrder = Enum.SortOrder.LayoutOrder
+
     local content = Instance.new("ScrollingFrame")
     content.Size = UDim2.new(1,-150,1,-58); content.Position = UDim2.new(0,138,0,50)
     content.BackgroundTransparency = 1; content.BorderSizePixel = 0
@@ -109,6 +132,7 @@ function Lib:CreateWindow(cfg)
     content.Parent = win
     local cLay = Instance.new("UIListLayout", content)
     cLay.Padding = UDim.new(0,5); cLay.SortOrder = Enum.SortOrder.LayoutOrder
+
     local Window = setmetatable({ScreenGui=sg, Main=win, Sidebar=sideScroll, Content=content, Tabs={}, Active=nil}, Lib)
     function Window:MakeTab(cfg)
         local btn = Instance.new("TextButton")
@@ -136,7 +160,7 @@ function Lib:CreateWindow(cfg)
         self.Content.CanvasPosition = Vector2.new(0,0)
     end
     return Window
-end
+end --[[ Xnhau hub - Style Redz | Part 2/4 ]]
 
 function Lib:AddSection(tab, name)
     local l = Instance.new("TextLabel")
@@ -265,7 +289,7 @@ function Lib:AddDropdown(tab, cfg)
     return row
 end
 
-local Window = Lib:CreateWindow({Title="Phú Hub"})
+local Window = Lib:CreateWindow({Title="Xnhau hub"})
 
 local State = {
     noclip=false, fastAttack=false, autoFarm=false,
@@ -273,7 +297,7 @@ local State = {
     espPlayers=false, espMobs=false, espFruits=false, espChests=false,
     aimLock=false, silentAim=false,
     targetMode="Nearest", selectedPlayer=nil, tpSpeed=300,
-}
+} --[[ Xnhau hub - Style Redz | Part 3/4 ]]
 
 local MainTab = Window:MakeTab({Name="Main", Icon="🏠"})
 Window:AddSection(MainTab, "Auto Farm")
@@ -311,19 +335,18 @@ RunService.Heartbeat:Connect(function()
 end)
 Window:AddToggle(MainTab, {Name="Anti AFK", Default=true, Callback=function(s)
     if s then
-        if not _G.PhuAntiAFK then
-            _G.PhuAntiAFK = LP.Idled:Connect(function()
+        if not _G.XnhauAntiAFK then
+            _G.XnhauAntiAFK = LP.Idled:Connect(function()
                 local vu = game:GetService("VirtualUser")
                 vu:CaptureController(); vu:ClickButton2(Vector2.new())
             end)
         end
     else
-        if _G.PhuAntiAFK then _G.PhuAntiAFK:Disconnect(); _G.PhuAntiAFK = nil end
+        if _G.XnhauAntiAFK then _G.XnhauAntiAFK:Disconnect(); _G.XnhauAntiAFK = nil end
     end
 end})
 Window:AddSection(MainTab, "Watermark")
-Window:AddToggle(MainTab, {Name="Show Watermark", Default=true, Callback=function(s) _G.PhuWM = s end})
---[[ Phú Hub | Part 2/2 ]]
+Window:AddToggle(MainTab, {Name="Show Watermark", Default=true, Callback=function(s) _G.XnhauWM = s end})
 
 local TpTab = Window:MakeTab({Name="Teleport", Icon="🗺️"})
 local Islands = {
@@ -387,7 +410,7 @@ end
 local EspTab = Window:MakeTab({Name="ESP", Icon="👁️"})
 Window:AddSection(EspTab, "ESP")
 local espFolder = Instance.new("Folder")
-espFolder.Name = "PhuESP"; espFolder.Parent = Window.ScreenGui
+espFolder.Name = "XnhauESP"; espFolder.Parent = Window.ScreenGui
 local espCache = {}
 local function makeESP(target, isPlayer, color)
     if espCache[target] then return end
@@ -498,7 +521,7 @@ LP.CharacterAdded:Connect(function(char)
     task.wait(1)
     local h = char:FindFirstChildOfClass("Humanoid")
     if h then h.WalkSpeed = State.speed; h.JumpPower = State.jump; h.UseJumpPower = true end
-end)
+end) --[[ Xnhau hub - Style Redz | Part 4/4 ]]
 
 local AimTab = Window:MakeTab({Name="Aim", Icon="🎯"})
 Window:AddSection(AimTab, "Target")
@@ -597,9 +620,9 @@ end})
 
 local V4Tab = Window:MakeTab({Name="Race V4", Icon="⚔️"})
 Window:AddSection(V4Tab, "Race V4")
-Window:AddToggle(V4Tab, {Name="Look Moon", Default=false, Callback=function(s) _G.PhuLookMoon = s end})
+Window:AddToggle(V4Tab, {Name="Look Moon", Default=false, Callback=function(s) _G.XnhauLookMoon = s end})
 RunService.RenderStepped:Connect(function()
-    if _G.PhuLookMoon then
+    if _G.XnhauLookMoon then
         local cam = Workspace.CurrentCamera
         cam.CFrame = CFrame.new(cam.CFrame.Position, Vector3.new(0,9999,0))
     end
@@ -611,12 +634,12 @@ end})
 local SeaTab = Window:MakeTab({Name="Sea Events", Icon="🌊"})
 Window:AddSection(SeaTab, "Monitor")
 local eventNames = {"Terror Shark","Cursed Ship","Pirate Attack","Rogue","Mirage","Haunted"}
-Window:AddToggle(SeaTab, {Name="Notify Events", Default=false, Callback=function(s) _G.PhuEventWatch = s end})
+Window:AddToggle(SeaTab, {Name="Notify Events", Default=false, Callback=function(s) _G.XnhauEventWatch = s end})
 task.spawn(function()
     local notified = {}
     while true do
         task.wait(2)
-        if _G.PhuEventWatch then
+        if _G.XnhauEventWatch then
             for _, d in ipairs(Workspace:GetDescendants()) do
                 if d:IsA("Model") then
                     local n = d.Name:lower()
@@ -669,9 +692,9 @@ end})
 
 local wm = Instance.new("TextLabel")
 wm.Size = UDim2.new(0,200,0,22); wm.Position = UDim2.new(0,12,0,10)
-wm.BackgroundTransparency = 1; wm.Text = "Phú Hub | "..CurrentSea
+wm.BackgroundTransparency = 1; wm.Text = "Xnhau hub | "..CurrentSea
 wm.TextColor3 = C.accent; wm.Font = Enum.Font.GothamBold; wm.TextSize = 12
 wm.TextStrokeTransparency = 0.5; wm.Parent = Window.ScreenGui
-RunService.RenderStepped:Connect(function() wm.Visible = _G.PhuWM ~= false end)
+RunService.RenderStepped:Connect(function() wm.Visible = _G.XnhauWM ~= false end)
 
-toast("Phú Hub loaded - "..CurrentSea, "ok")
+toast("Xnhau hub loaded - "..CurrentSea, "ok")
